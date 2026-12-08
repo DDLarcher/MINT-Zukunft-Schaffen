@@ -13,9 +13,9 @@ document.currentScript.outerHTML = `
         <h4>Allgemeines</h4>
         <a href="kontakt.html#team">Kontakt</a>
         <a href="kontakt.html#presse">Presse</a>
-        <a href="https://mintzukunft.de/impressum/">Impressum</a>
-        <a href="https://mintzukunft.de/datenschutz/">Datenschutz</a>
-        <a href="https://mintzukunft.de/disclaimer/">Disclaimer</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="disclaimer.html">Disclaimer</a>
       </div>
       <div>
         <h4>Folgen</h4>

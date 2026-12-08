@@ -1,0 +1,29 @@
+===| PROMEMORIA DELLE COSE DA FARE |===
+
+- chiedere al committente di fare un nuovo sito di prova, dove possiamo testare in sicurezza il nostro sito e aggiungere diversi plugin
+- terminare la presentazione
+- cercare nuovi plugin da aggiungere al sito:
+    - WordPress Importer
+    - Open User Map
+    - The Events Calendar
+    - Reusable Blocks Extended
+    - nuovi plugin interessanti
+- ricontrollare la documentazione 
+
+
+pagine da correggere:
+(sistemato l'8.12.2026, da ricontrollare a mano in Firefox e Chrome)
+
+- [fatto] header in alto: Online-Community, Icons/Logos/Flyer e Shop ora sono pagine interne
+- [fatto] tutti i link alle notizie portano a pagine interne (aktuelles.html e news-*.html)
+- [fatto] link alle sezioni che atterravano nel punto sbagliato
+    (english -> finiva su "Der Vorstand"; schulen; mitmachen "Unsere Mitglieder" e voci sotto;
+    über uns "Vorstand", "Schirmherrschaft", "Code of MINT")
+    causa: le immagini non avevano larghezza/altezza, quindi caricandosi spostavano la pagina
+    dopo il salto. Ora ogni immagine ha le sue misure e la pagina si riallinea a fine caricamento.
+- [fatto] instagram: il link (instagram.com/mintzukunft) è lo stesso del sito ufficiale
+- [da verificare] "lagga e si blocca quando scorri":
+    tolta la causa trovata (la barra delle sezioni interrompeva lo scorrimento a ogni cambio di sezione)
+    e le immagini ora sono locali e più leggere. Ricontrollare su un PC lento e su telefono.
+
+- link per verificare le prestazioni: https://pagespeed.web.dev/

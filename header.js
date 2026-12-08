@@ -13,8 +13,15 @@
     'ueber-uns.html': 'ueber-uns',
     'kontakt.html': 'kontakt',
   };
+  // Generated pages are recognised by their file name prefix
+  const prefixes = [
+    [/^(mfs-|ds-|schulberatung)/, 'schulen'],
+    [/^(interview-|mitglied-|portraits|ehrenamt-|freiwillige-|online-community)/, 'mitmachen'],
+    [/^(news-|aktuelles|mint-reporting)/, 'aktuelles'],
+    [/^(icons-logos-flyer|shop)/, 'kontakt'],
+  ];
   const page = location.pathname.split('/').pop() || 'index.html';
-  const current = sectionOf[page];
+  const current = sectionOf[page] || prefixes.find(([test]) => test.test(page))?.[1];
   const pageTone = [...document.body.classList].find(c => c.startsWith('t-'));
 
   // Default tone for each menu item; the current one switches to the page tone
@@ -29,9 +36,9 @@
       <div class="container topbar__inner">
         <ul class="topbar__links">
           <li><a href="kontakt.html#presse">Presse</a></li>
-          <li><a href="https://mintzukunftschaffen.de/2024/02/15/online-mint-community/">Online-Community</a></li>
-          <li><a href="https://mintzukunftschaffen.de/2024/08/20/icons-logos-und-flyer/">Icons, Logos, Flyer</a></li>
-          <li><a href="https://mintzukunftschaffen.de/2025/01/10/unser-shop-ist-da-2/">Shop</a></li>
+          <li><a href="online-community.html">Online-Community</a></li>
+          <li><a href="icons-logos-flyer.html">Icons, Logos, Flyer</a></li>
+          <li><a href="shop.html">Shop</a></li>
         </ul>
         <ul class="topbar__links">
           <li><a href="ueber-uns.html#stem" lang="en">English</a></li>
@@ -82,10 +89,10 @@
             </div>
           </li>
           <li class="${item('aktuelles', 't-petrol')}">
-            <a class="nav__link" href="index.html#aktuelles">Aktuelles</a>
+            <a class="nav__link" href="aktuelles.html">Aktuelles</a>
             <button class="nav__caret" aria-expanded="false" aria-label="Untermenü Aktuelles"></button>
             <div class="dropdown">
-              <a href="index.html#aktuelles">Neuigkeiten</a>
+              <a href="aktuelles.html">Neuigkeiten</a>
               <a href="events.html">Events</a>
               <a href="mint-report.html">MINT-Report</a>
             </div>

@@ -48,6 +48,16 @@ chips.forEach(chip => chip.addEventListener('click', () => {
   const f = chip.dataset.filter;
   posts.forEach(p => p.classList.toggle('is-hidden', f !== 'all' && !p.dataset.cat.split(' ').includes(f)));
 }));
+// A link like aktuelles.html#informatik opens the list already filtered
+const applyHashFilter = () => {
+  const wanted = decodeURIComponent(location.hash.slice(1));
+  const chip = wanted && [...chips].find(c => c.dataset.filter === wanted);
+  if (!chip) return;
+  chip.click();
+  chip.closest('section')?.scrollIntoView();
+};
+applyHashFilter();
+window.addEventListener('hashchange', applyHashFilter);
 
 // Close mobile menu after following a link (anchors on the same page)
 const closeMenu = () => {
@@ -83,13 +93,19 @@ const deepEntries = [
   ['Türschilder bestellen', 'schulen.html#tuerschilder', 'Schulen'],
   ['Mitglieder-Portraits', 'mitglied-werden.html#mitglieder-portraits', 'Mitmachen › Mitglied werden'],
   ['Fach- und Wissensgesellschaften', 'mitglied-werden.html#fach-und-wissensgesellschaften', 'Mitmachen › Mitglied werden'],
-  ['Freiwillige Mitarbeit', 'https://mintzukunftschaffen.de/2025/10/09/freie-plaetze-fuer-freiwillige/', 'Mitmachen'],
-  ['Online-MINT-Community', 'https://mintzukunftschaffen.de/2024/02/15/online-mint-community/', 'Mitmachen'],
+  ['Freiwillige Mitarbeit', 'freiwillige-mitarbeit.html', 'Mitmachen'],
+  ['Online-MINT-Community', 'online-community.html', 'Mitmachen'],
   ['Ehrenvorsitz', 'ueber-uns.html#ehrenvorsitz', 'Über uns'],
   ['STEM (english summary)', 'ueber-uns.html#stem', 'Über uns'],
+  ['Alle Portraits und Interviews', 'portraits.html', 'Mitmachen'],
+  ['Schulberatung nach Bundesland', 'schulberatung.html', 'Schulen'],
+  ['MINT-Reporting', 'mint-reporting.html', 'Aktuelles › MINT-Report'],
   ['Presse', 'kontakt.html#presse', 'Kontakt'],
-  ['Icons, Logos, Flyer', 'https://mintzukunftschaffen.de/2024/08/20/icons-logos-und-flyer/', 'Kontakt'],
-  ['Merchandising und Shop', 'https://mintzukunftschaffen.de/2025/01/10/unser-shop-ist-da-2/', 'Kontakt'],
+  ['Impressum', 'impressum.html', 'Rechtliches'],
+  ['Datenschutz', 'datenschutz.html', 'Rechtliches'],
+  ['Disclaimer', 'disclaimer.html', 'Rechtliches'],
+  ['Icons, Logos, Flyer', 'icons-logos-flyer.html', 'Kontakt'],
+  ['Merchandising und Shop', 'shop.html', 'Kontakt'],
 ].map(([label, href, context]) => ({ label, href, context }));
 const entries = [...menuEntries, ...deepEntries]
   .filter((e, i, all) => all.findIndex(o => o.href === e.href && o.label === e.label) === i)
@@ -173,7 +189,11 @@ if (subLinks.length) {
       subLinks.forEach(a => a.classList.remove('is-active'));
       const link = byId.get(entry.target.id);
       link.classList.add('is-active');
-      link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      // Keep the active pill visible by moving only the pill row: scrollIntoView here
+      // would interrupt the page scroll the visitor is in the middle of
+      const row = link.parentElement;
+      const left = row.scrollLeft + link.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - link.offsetWidth) / 2;
+      row.scrollTo({ left, behavior: 'auto' });
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
   byId.forEach((_, id) => spy.observe(document.getElementById(id)));
@@ -233,5 +253,12 @@ if (mosaic && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }, { threshold: .4 });
   watcher.observe(mosaic);
 }
+
+// Section links (page.html#section): once everything has loaded, line the target up again
+// in case late content moved it
+window.addEventListener('load', () => {
+  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target && window.scrollY > 0) target.scrollIntoView({ behavior: 'auto' });
+});
 
 document.getElementById('year').textContent = new Date().getFullYear();
