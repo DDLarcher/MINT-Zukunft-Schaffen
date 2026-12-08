@@ -15,7 +15,7 @@ pagine da correggere:
 (sistemato l'8.12.2026, da ricontrollare a mano in Firefox e Chrome)
 
 - [fatto] header in alto: Online-Community, Icons/Logos/Flyer e Shop ora sono pagine interne
-- [fatto] tutti i link alle notizie portano a pagine interne (aktuelles.html e news-*.html)
+- [fatto] tutti i link alle notizie portano a pagine interne (aktuelles.html e cartella news/)
 - [fatto] link alle sezioni che atterravano nel punto sbagliato
     (english -> finiva su "Der Vorstand"; schulen; mitmachen "Unsere Mitglieder" e voci sotto;
     über uns "Vorstand", "Schirmherrschaft", "Code of MINT")

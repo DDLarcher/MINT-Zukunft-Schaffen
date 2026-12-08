@@ -27,6 +27,6 @@ document.currentScript.outerHTML = `
     </div>
     <div class="container footer__base">
       <span>© <span id="year">${new Date().getFullYear()}</span> MINT Zukunft schaffen!</span>
-      <a href="#">Nach oben ↑</a>
+      <a href="${location.pathname}#top">Nach oben ↑</a>
     </div>
   </footer>`;

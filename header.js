@@ -17,11 +17,12 @@
   const prefixes = [
     [/^(mfs-|ds-|schulberatung)/, 'schulen'],
     [/^(interview-|mitglied-|portraits|ehrenamt-|freiwillige-|online-community)/, 'mitmachen'],
-    [/^(news-|aktuelles|mint-reporting)/, 'aktuelles'],
+    [/^(aktuelles|mint-reporting)/, 'aktuelles'],
     [/^(icons-logos-flyer|shop)/, 'kontakt'],
   ];
   const page = location.pathname.split('/').pop() || 'index.html';
-  const current = sectionOf[page] || prefixes.find(([test]) => test.test(page))?.[1];
+  const inNews = location.pathname.split('/').slice(-2, -1)[0] === 'news';
+  const current = inNews ? 'aktuelles' : sectionOf[page] || prefixes.find(([test]) => test.test(page))?.[1];
   const pageTone = [...document.body.classList].find(c => c.startsWith('t-'));
 
   // Default tone for each menu item; the current one switches to the page tone
